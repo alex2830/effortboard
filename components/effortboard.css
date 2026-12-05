@@ -31,3 +31,10 @@
 .eb-bar-row.best .eb-bar i{background:var(--eb-good)}
 .eb-bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--eb-ink);font-weight:600}
 .eb-bar-row .val small{display:block;font-weight:400;color:var(--eb-good);font-size:.75rem}
+@media(max-width:640px){
+  .eb-table{min-width:0;font-size:.84rem}
+  .eb-table th{padding:8px 8px}
+  .eb-table td{padding:7px 8px}
+  .eb-table input{width:52px;padding:4px 5px;font-size:.85rem}
+  .eb-bar-row{grid-template-columns:96px 1fr 92px;gap:8px}
+}
