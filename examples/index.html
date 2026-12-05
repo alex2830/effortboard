@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffortBoard — Reset Effort Estimation · Live Demo</title>
+<meta name="description" content="Live demo of EffortBoard: three estimation scenarios (Index, Pilot, Historical) for store-reset effort, with editable activities, live totals and an honest comparison. Sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/effortboard.css">
+<style>
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#f2f5f8;color:#3c4754}
+.wrap{max-width:1060px;margin:0 auto;padding:30px 20px 60px}
+h1{color:#17242f;font-size:1.5rem;margin:0 0 4px}
+.sub{color:#75808d;margin:0 0 22px;max-width:760px}
+.sample{display:inline-block;background:#fdf3e0;color:#b7791f;font-size:.75rem;font-weight:600;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle}
+footer{color:#75808d;font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Effort Estimation — Store Reset, Spring Cycle <span class="sample">Sample data — pattern rebuilt from the original estimation module</span></h1>
+  <p class="sub">Three ways to estimate the same work: the standard index, a measured pilot, and what history actually cost. Edit any stores or hours figure — totals and the comparison rebuild themselves. An estimate you cannot interrogate is just a number someone made up.</p>
+
+  <div id="board">
+    <div class="eb-grid">
+      <div class="eb-card">
+        <header><h3>Index</h3><span class="tag">Standard rates</span></header>
+        <table class="eb-table"><thead><tr><th>Activity</th><th class="num">Stores</th><th class="num">Hrs / store</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Fixture teardown</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="14"></td><td class="num" data-line-total></td></tr>
+          <tr><td>New fixture build</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="22"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Product reset &amp; stocking</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="18"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Signage &amp; pricing</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="6"></td><td class="num" data-line-total></td></tr>
+        </tbody></table>
+        <div class="eb-total"><span>Total effort <small>· Index</small></span><span data-total></span></div>
+      </div>
+
+      <div class="eb-card">
+        <header><h3>Pilot</h3><span class="tag">Measured · 12 stores</span></header>
+        <table class="eb-table"><thead><tr><th>Activity</th><th class="num">Stores</th><th class="num">Hrs / store</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Fixture teardown</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="11"></td><td class="num" data-line-total></td></tr>
+          <tr><td>New fixture build</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="19"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Product reset &amp; stocking</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="16"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Signage &amp; pricing</td><td class="num"><input data-stores type="number" value="120"></td><td class="num"><input data-hours type="number" value="5"></td><td class="num" data-line-total></td></tr>
+        </tbody></table>
+        <div class="eb-total"><span>Total effort <small>· Pilot</small></span><span data-total></span></div>
+      </div>
+
+      <div class="eb-card">
+        <header><h3>Historical</h3><span class="tag">Last cycle actuals</span></header>
+        <table class="eb-table"><thead><tr><th>Activity</th><th class="num">Stores</th><th class="num">Hrs / store</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Fixture teardown</td><td class="num"><input data-stores type="number" value="118"></td><td class="num"><input data-hours type="number" value="13"></td><td class="num" data-line-total></td></tr>
+          <tr><td>New fixture build</td><td class="num"><input data-stores type="number" value="118"></td><td class="num"><input data-hours type="number" value="24"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Product reset &amp; stocking</td><td class="num"><input data-stores type="number" value="118"></td><td class="num"><input data-hours type="number" value="19"></td><td class="num" data-line-total></td></tr>
+          <tr><td>Signage &amp; pricing</td><td class="num"><input data-stores type="number" value="118"></td><td class="num"><input data-hours type="number" value="7"></td><td class="num" data-line-total></td></tr>
+        </tbody></table>
+        <div class="eb-total"><span>Total effort <small>· Historical</small></span><span data-total></span></div>
+      </div>
+    </div>
+
+    <div class="eb-compare">
+      <h3>Comparison — total hours by method</h3>
+      <div class="eb-bar-row"><span>Index</span><div class="eb-bar"><i></i></div><span class="val"></span></div>
+      <div class="eb-bar-row"><span>Pilot</span><div class="eb-bar"><i></i></div><span class="val"></span></div>
+      <div class="eb-bar-row"><span>Historical</span><div class="eb-bar"><i></i></div><span class="val"></span></div>
+    </div>
+  </div>
+
+  <footer>EffortBoard — an estimation-scenario component by Alex Burdier. Rebuilt from the Effort Estimation module of an internal merchandising platform; all data on this page is sample data.</footer>
+</div>
+<script src="../components/effortboard.js"></script>
+<script>EffortBoard.EffortBoard(document.getElementById('board'));</script>
+</body>
+</html>

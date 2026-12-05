@@ -1,0 +1,31 @@
+/* EffortBoard — estimation scenarios compared honestly:
+   three methods, the same activities, totals that recompute as you type. */
+:root{
+  --eb-ink:#17242f; --eb-text:#3c4754; --eb-muted:#75808d; --eb-line:#dde3e9;
+  --eb-soft:#f2f5f8; --eb-surface:#fff; --eb-acc:#1d6fb8; --eb-acc-d:#155a94;
+  --eb-good:#1e9e62; --eb-font:"Roboto",system-ui,sans-serif; --eb-r:12px;
+  --eb-sh:0 1px 2px rgba(11,34,57,.06),0 4px 14px rgba(11,34,57,.07);
+}
+.eb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-family:var(--eb-font)}
+@media(max-width:900px){.eb-grid{grid-template-columns:1fr}}
+.eb-card{background:var(--eb-surface);border:1px solid var(--eb-line);border-radius:var(--eb-r);box-shadow:var(--eb-sh);overflow:hidden}
+.eb-card header{padding:15px 18px;border-bottom:1px solid var(--eb-line);display:flex;align-items:baseline;gap:10px}
+.eb-card header h3{margin:0;color:var(--eb-ink);font-size:1.02rem}
+.eb-card header .tag{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--eb-muted)}
+.eb-card.best header{background:#eef7f1}
+.eb-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.eb-table th{text-align:left;padding:9px 14px;color:var(--eb-muted);font-weight:500;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.eb-table td{padding:8px 14px;border-top:1px solid var(--eb-line);color:var(--eb-text)}
+.eb-table .num{text-align:right}
+.eb-table input{width:76px;font:inherit;text-align:right;padding:5px 8px;border:1px solid var(--eb-line);border-radius:6px;color:var(--eb-ink)}
+.eb-table input:focus{outline:2px solid var(--eb-acc);outline-offset:1px}
+.eb-total{display:flex;justify-content:space-between;padding:13px 18px;background:var(--eb-soft);border-top:2px solid var(--eb-line);font-weight:700;color:var(--eb-ink)}
+.eb-total small{font-weight:400;color:var(--eb-muted)}
+.eb-compare{font-family:var(--eb-font);margin-top:16px;background:var(--eb-surface);border:1px solid var(--eb-line);border-radius:var(--eb-r);box-shadow:var(--eb-sh);padding:18px 20px}
+.eb-compare h3{margin:0 0 12px;color:var(--eb-ink);font-size:.95rem}
+.eb-bar-row{display:grid;grid-template-columns:130px 1fr 110px;gap:12px;align-items:center;padding:6px 0;font-size:.9rem;color:var(--eb-text)}
+.eb-bar{height:12px;background:var(--eb-soft);border-radius:99px;overflow:hidden}
+.eb-bar i{display:block;height:100%;background:var(--eb-acc);border-radius:99px;transition:width .3s}
+.eb-bar-row.best .eb-bar i{background:var(--eb-good)}
+.eb-bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--eb-ink);font-weight:600}
+.eb-bar-row .val small{display:block;font-weight:400;color:var(--eb-good);font-size:.75rem}
