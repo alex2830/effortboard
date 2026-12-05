@@ -1,3 +1,4 @@
+.eb-grid *,.eb-compare *,.eb-grid,.eb-compare{box-sizing:border-box}
 /* EffortBoard — estimation scenarios compared honestly:
    three methods, the same activities, totals that recompute as you type. */
 :root{
