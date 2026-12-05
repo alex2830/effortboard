@@ -27,7 +27,7 @@ export function EffortBoard({ initialScenarios }) {
         {scenarios.map((s, si) => (
           <div className={`eb-card${totals[si] === min ? " best" : ""}`} key={s.name}>
             <header><h3>{s.name}</h3><span className="tag">{s.tag}</span></header>
-            <table className="eb-table"><tbody>
+            <div className="eb-table-wrap"><table className="eb-table"><tbody>
               {s.rows.map((r, ri) => (
                 <tr key={r.activity}>
                   <td>{r.activity}</td>
@@ -36,7 +36,7 @@ export function EffortBoard({ initialScenarios }) {
                   <td className="num">{fmt(r.stores * r.hours)}</td>
                 </tr>
               ))}
-            </tbody></table>
+            </tbody></table></div>
             <div className="eb-total"><span>Total effort</span><span>{fmt(totals[si])} hrs</span></div>
           </div>
         ))}
